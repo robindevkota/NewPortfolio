@@ -252,3 +252,7 @@ html, body {
   background-color: #02040a !important;
   color: #f8fafc !important;
 }
+/* /links page */
+.social-link { transition: background .15s, transform .15s, border-color .15s; }
+.social-link:hover { background: rgba(99,102,241,0.10) !important; transform: translateY(-1px); }
+
