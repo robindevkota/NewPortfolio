@@ -3,10 +3,10 @@ import { socials, type Social } from "@/data/socials";
 
 export const metadata: Metadata = {
   title: "Robin Devkota | Follow me",
-  description: "Find Robin Devkota on Instagram, Facebook and YouTube.",
+  description: "Find Robin Devkota on Instagram, Facebook, YouTube and TikTok.",
   openGraph: {
     title: "Robin Devkota | Follow me",
-    description: "Instagram · Facebook · YouTube",
+    description: "Instagram · Facebook · YouTube · TikTok",
     type: "website",
   },
 };
@@ -37,6 +37,16 @@ function Icon({ id }: { id: Social["id"] }) {
         <circle cx="12" cy="12" r="11" fill="#1877f2" />
         <path
           d="M13.2 19.5v-6.1h2.1l.3-2.4h-2.4V9.5c0-.7.2-1.2 1.2-1.2h1.3V6.2c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3V11H8.5v2.4h2.1v6.1z"
+          fill="#fff"
+        />
+      </svg>
+    );
+  if (id === "tiktok")
+    return (
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden>
+        <rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="rgba(255,255,255,0.25)" strokeWidth=".8" />
+        <path
+          d="M15.6 5.5c.4 1.5 1.5 2.6 3 2.8v2.3c-1.1 0-2.1-.3-3-.9v4.6a4.3 4.3 0 1 1-4.3-4.3h.4v2.4a1.9 1.9 0 1 0 1.5 1.9V5.5z"
           fill="#fff"
         />
       </svg>

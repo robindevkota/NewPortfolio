@@ -1,7 +1,7 @@
-﻿// The links shown on /links (the page your TikTok bio points to).
+﻿// The links shown on /links (one link for every bio).
 // Change a URL here and the page follows; nothing else needs editing.
 export interface Social {
-  id: "youtube" | "facebook" | "instagram";
+  id: "youtube" | "facebook" | "instagram" | "tiktok";
   name: string;
   handle: string;
   url: string;
@@ -33,5 +33,13 @@ export const socials: Social[] = [
     url: "https://www.youtube.com/@sunyaYT-v1t",
     cta: "Subscribe",
     color: "#ff0033",
+  },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@robin.devkota",
+    url: "https://www.tiktok.com/@robin.devkota",
+    cta: "Follow",
+    color: "#25f4ee",
   },
 ];
