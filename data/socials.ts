@@ -30,7 +30,7 @@ export const socials: Social[] = [
     id: "youtube",
     name: "YouTube",
     handle: "शून्य",
-    url: "https://www.youtube.com/@SunyaYT",
+    url: "https://www.youtube.com/@sunyaYT-v1t",
     cta: "Subscribe",
     color: "#ff0033",
   },
