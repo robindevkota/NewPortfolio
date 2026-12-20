@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company fundamentals course</title>
+<meta property="og:title" content="How to tell a strong company from a weak one">
+<meta property="og:description" content="Free beginner course in English and Nepali: EPS, P/E, P/B, ROE, ROA, dividends and bank safety, with worked examples. By Robin Devkota.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://robindevkota.com/learn/fundamentals">
+<meta name="description" content="Free beginner course in English and Nepali: EPS, P/E, P/B, ROE, ROA, dividends and bank safety, with worked examples. By Robin Devkota.">
+<meta name="claude:search" content="A beginner course, in English and Nepali, on reading a listed company's fundamentals: shares, profit, EPS, growth, P/E and PEG, book value, P/B, ROE and ROA, leverage, dividends, bonus and right shares, and safety checks like bad loans and debt. Each term is explained in simple words with a worked rupee example, then put together into one checklist for investing and a separate one for trading, with a quiz and glossary, and a language switch at the top. Like a stock market school handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ef);--soft:light-dark(#55554f,#b4b4ad);--con:light-dark(#d8d8d4,#2e2e2b);--con2:light-dark(#efefec,#242422);--yel:#ffe600;--ok:light-dark(#0a8a57,#2fc184);--bad:light-dark(#c62d24,#ff6a5c);--mid:light-dark(#b86b00,#ffb347)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk","Mukta",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 12px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:500;margin:0 0 6px}
+h3{font-size:19px;margin:22px 0 4px}
+p{max-width:68ch;margin:0 0 12px}
+ul{max-width:68ch;padding-left:20px}li{margin-bottom:6px}
+.lead{font-size:19px;color:var(--soft);max-width:60ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:18px}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--con2);padding:20px 22px}
+section.band:nth-of-type(even){background:var(--con2)}
+section.band:nth-of-type(even) .card,section.band:nth-of-type(even) .rule,section.band:nth-of-type(even) .ex{background:var(--bg)}
+mark{background:var(--yel);color:#111;padding:0 3px}
+nav.scroll{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--con);padding:9px 13px;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--con);outline:none}
+.num{font-size:15px;color:var(--soft);margin:0 0 4px}
+.rule{border-left:6px solid var(--ink);padding:10px 16px;margin:14px 0;background:var(--con2)}
+.rule>b:first-child{display:block;font-size:15px;color:var(--soft);font-weight:500}
+.ex{background:var(--con2);padding:16px 18px;margin:12px 0}
+.ex>b:first-child{display:block;font-size:15px;color:var(--soft);font-weight:500;margin-bottom:4px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-size:18px}
+.eq span{border:2px solid var(--ink);padding:6px 12px}
+.eq i{font-style:normal;font-size:22px}
+.eq .r{background:var(--ink);color:var(--bg)}
+.cap{font-size:14px;color:var(--soft);margin-top:6px}
+/* company card */
+.cc{border:2px solid var(--ink);background:var(--bg)}
+.cc header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 18px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.cc header b{font-size:24px}
+.cc .row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:11px 18px;border-bottom:1px solid var(--con);align-items:center}
+.cc .row small{display:block;color:var(--soft);font-size:14px}
+.tick{width:24px;height:24px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.t-ok{background:var(--ok)}.t-bad{background:var(--bad)}.t-mid{background:var(--mid)}
+.cc footer{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.verdict{background:var(--yel);color:#111;font-weight:700;padding:6px 14px;font-size:18px}
+.bars .row{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bars .bar{height:20px;background:var(--ink)}
+.bars .bar.hi{background:var(--bad)}.bars .bar.lo{background:var(--ok)}
+.bars .row span:last-child{text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--con);vertical-align:top}
+th{font-weight:700}
+details{border-top:1px solid var(--con);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--con)}
+summary{cursor:pointer;font-weight:500;min-height:30px}
+summary:focus-visible{outline:2px solid var(--ink)}
+details p{margin:10px 0 0}
+dl{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:8px 20px;margin:16px 0 0}
+dt{font-weight:700}dd{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;padding-left:40px;position:relative;margin-bottom:12px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:700}
+footer.band{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+.lang{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;gap:6px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--con)}
+.lang button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+html{scroll-padding-top:72px}
+.split{display:flex;height:46px;margin:10px 0 6px;border:2px solid var(--ink)}
+.split div{display:grid;place-items:center;font-size:14px;font-weight:700;color:#111;overflow:hidden;white-space:nowrap}
+.legend{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px;margin:8px 0 12px}
+.legend i{width:16px;height:16px;display:block}
+.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--con);text-align:left}
+.cmp td.good{color:var(--ok);font-weight:700}.cmp td.bad{color:var(--bad);font-weight:700}
+@media(max-width:600px){body{font-size:16px}.lead{font-size:17px}h2{font-size:26px}.lang button{min-height:40px;padding:0 12px}.ex,.card{padding:14px}.eq{font-size:16px}.eq span{padding:5px 9px}.cc .row{padding:10px 12px}.cc header,.cc footer{padding:12px}.bars .row{grid-template-columns:96px minmax(0,1fr) 56px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / भाषा"><button id="b-en" type="button" aria-pressed="true">English</button><button id="b-ne" type="button" aria-pressed="false">नेपाली</button></div>
+<div id="en" lang="en">
+
+<header class="band"><div class="in">
+<h1>How to tell a strong company from a weak one</h1>
+<p class="lead">Five questions answer it: does it make money, is the profit growing, is the price fair, does it pay you, and is it safe. Traders add a sixth: can you get in and out easily. This course explains every number behind those questions in plain words, with one example company worked all the way through.</p>
+<div class="hero">
+ <div>
+  <div class="cc" aria-label="Example company card">
+   <header><b>Example Bank Ltd</b><span>Price Rs 400</span></header>
+   <div class="row"><span class="tick t-ok">✓</span><div>Makes a profit<small>EPS Rs 20 a share</small></div><span>Lesson 2</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>Profit is growing<small>last 4 quarters Rs 20 vs Rs 17 before</small></div><span>Lesson 3</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>Price fair for its profit<small>P/E 20, banks usually 22</small></div><span>Lesson 4</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>Price fair for what it owns<small>P/B 2.2, banks usually 2.4</small></div><span>Lesson 5</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>Pays its owners<small>dividend in 3 of the last 3 years</small></div><span>Lesson 7</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>Safe<small>bad loans 2.8 %, safety cushion 12.9 %</small></div><span>Lesson 8</span></div>
+   <footer><span>All six pass</span><span class="verdict">Worth owning</span></footer>
+  </div>
+  <p class="cap">Example Bank Ltd is a made-up company. Its numbers are realistic and are used in every lesson.</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">What you will be able to do</h3>
+  <ul>
+   <li>Read a company's report and know which numbers matter.</li>
+   <li>Work out EPS, P/E, book value, P/B and ROE yourself.</li>
+   <li>Know what cash dividend, bonus share and right share really give you.</li>
+   <li>Spot a risky bank or a company drowning in loans.</li>
+   <li>Sort any company into <b>Own</b>, <b>Watch</b> or <b>Avoid</b>.</li>
+   <li>Know why a good company to <b>own</b> is not always a good share to <b>trade</b>.</li>
+  </ul>
+  <div class="rule"><b>The one idea to keep</b><mark>Fundamentals tell you WHAT to buy. The chart tells you WHEN.</mark></div>
+ </div>
+</div>
+<nav class="scroll" aria-label="Lessons">
+ <a href="#share">1 A share</a><a href="#eps">2 Profit and EPS</a><a href="#growth">3 Growth</a><a href="#pe">4 P/E</a><a href="#pb">5 Book value and P/B</a><a href="#roe">6 ROE and ROA</a><a href="#div">7 Dividends</a><a href="#safe">8 Safety</a><a href="#check">9 The checklist</a><a href="#trade">10 Invest vs trade</a><a href="#quiz">Quiz</a><a href="#words">Words</a>
+</nav>
+</div></header>
+
+<section class="band" id="share"><div class="in">
+<p class="num">Lesson 1</p>
+<h2>A share is a small piece of the business</h2>
+<div class="two">
+<div>
+<p>When you buy one share, you own a tiny part of the company: a part of its profit, of everything it owns, and of everything it owes.</p>
+<p>The company's total starting money from owners is the <b>paid-up capital</b>. In Nepal each share usually starts at a <b>face value</b> of Rs 100. The face value never changes. The <b>market price</b> changes every day, because it is what buyers will pay today.</p>
+<div class="rule"><b>Remember</b>Face value is what the share was issued at. Market price is what people pay for it now. Dividends are counted on the face value.</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>10 crore shares</span><i>×</i><span>Rs 100 face value</span><i>=</i><span class="r">Rs 1,000 crore paid-up capital</span></div>
+<p>If you own 100 shares, you own 100 out of 10 crore pieces of the bank.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="eps"><div class="in">
+<p class="num">Lesson 2</p>
+<h2>EPS: how much profit each share earns</h2>
+<div class="two">
+<div>
+<p><b>Net profit</b> is what is left after the company pays every cost, interest and tax. It is the money that belongs to the owners.</p>
+<p><b>EPS (earnings per share)</b> splits that profit across all the shares, so you can see what your one share earned.</p>
+<div class="eq"><span>Net profit</span><i>÷</i><span>Number of shares</span><i>=</i><span class="r">EPS</span></div>
+<p><b>Quarterly reports:</b> companies report every three months. Their EPS is usually <b>annualised</b>, meaning stretched to a full year. Six months of Rs 100 crore profit is shown as a yearly Rs 200 crore.</p>
+<div class="rule"><b>What we look for</b>EPS above zero. A company with zero or negative EPS is losing money: <b>Avoid</b>.</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 200 crore profit</span><i>÷</i><span>10 crore shares</span><i>=</i><span class="r">EPS Rs 20</span></div>
+<p>Each share earned Rs 20 of profit this year. The bank does not hand it all to you.</p>
+<h3>Where the Rs 200 crore profit goes</h3>
+<div class="split" aria-hidden="true"><div style="width:20.0%;background:#c9c9c4">40</div><div style="width:10.0%;background:#f0a35e">20</div><div style="width:2.0%;background:#e3e3df"></div><div style="width:18.0%;background:#9fcfb6">36</div><div style="width:50.0%;background:#ffe600">100</div></div>
+<div class="legend"><i style="background:#c9c9c4"></i><span>General reserve the law asks banks to keep (20 % of profit)</span><span>Rs 40 cr</span><i style="background:#f0a35e"></i><span>Extra reserve the central bank asks for, mainly to cover risky and bad loans</span><span>Rs 20 cr</span><i style="background:#e3e3df"></i><span>Other required funds (staff, social responsibility)</span><span>Rs 4 cr</span><i style="background:#9fcfb6"></i><span>Kept to grow the business</span><span>Rs 36 cr</span><i style="background:#ffe600"></i><span>Paid out as cash dividend: Rs 10 a share</span><span>Rs 100 cr</span></div>
+<p>Money set aside for loans that are not being paid back is taken out <b>even before</b> net profit is counted. Bonus shares are also made from profit the company kept, not from new money. Other kinds of company have fewer required reserves, but the idea is the same.</p>
+<div class="rule"><b>So remember</b>EPS Rs 20 does <b>not</b> mean you receive Rs 20. In this example you receive Rs 10 in cash; the rest stays inside the company, where it should raise the book value and future profit.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="growth"><div class="in">
+<p class="num">Lesson 3</p>
+<h2>Growth: is the profit getting bigger?</h2>
+<div class="two">
+<div>
+<p>One good year can be luck. What you want is profit that keeps growing. Compare the <b>last four quarters</b> with the <b>four quarters before them</b>.</p>
+<ul>
+ <li><b>Growing:</b> the business is getting stronger. A good sign.</li>
+ <li><b>Falling:</b> find out why before buying. A one-time loss is different from a business shrinking.</li>
+</ul>
+<p>Also check where the profit came from. A one-time gain, such as selling a building, makes one year look good and will not repeat.</p>
+<div class="rule"><b>What we look for</b>EPS over the last four quarters at least as high as the four before.</div>
+</div>
+<div class="ex"><b>Example Bank Ltd, EPS by year</b>
+<div class="bars" id="gbars"></div>
+<p>Rs 20 now against Rs 17 before: growing.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="pe"><div class="in">
+<p class="num">Lesson 4</p>
+<h2>P/E: how many years of profit you are paying for</h2>
+<div class="two">
+<div>
+<p><b>P/E (price to earnings)</b> tells you how expensive a share is compared with what it earns.</p>
+<div class="eq"><span>Market price</span><i>÷</i><span>EPS</span><i>=</i><span class="r">P/E</span></div>
+<p>A P/E of 20 means you pay Rs 20 for every Rs 1 of yearly profit. If profit never changed, the share would take 20 years to earn back its price.</p>
+<p><b>Compare it only inside the same sector.</b> Banks, hydropower, insurance and manufacturing all have their own normal P/E. A hydro at P/E 40 and a bank at P/E 20 cannot be compared directly. Use the sector's <b>median</b>: the middle company when all of them are lined up.</p>
+<div class="rule"><b>What we look for</b>P/E at or below the sector median: fair or cheap. P/E more than <b>double</b> the sector median: too expensive, <b>Avoid</b>.</div>
+</div>
+<div class="ex"><b>Example Bank Ltd against other banks</b>
+<div class="eq"><span>Rs 400</span><i>÷</i><span>Rs 20</span><i>=</i><span class="r">P/E 20</span></div>
+<div class="bars" id="pebars"></div>
+<p>Below the bank median of 22: fair. Past 44 it would be too expensive.</p>
+<p class="cap">Sector medians here are example numbers; they change every day.</p>
+</div>
+</div>
+
+<h3 style="margin-top:32px">A P/E must be backed by profit growth</h3>
+<div class="two">
+<div>
+<p>Two companies can have the <b>same P/E</b> and be very different buys. What matters is whether the profit is growing fast enough to deserve that price.</p>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>Company A</th><th>Company B</th></tr></thead><tbody><tr><td><b>Price</b></td><td>Rs 400</td><td>Rs 400</td></tr><tr><td><b>EPS now</b></td><td>Rs 20</td><td>Rs 20</td></tr><tr><td><b>P/E now</b></td><td>20</td><td>20</td></tr><tr><td><b>Profit growth a year</b></td><td class="good">25 %</td><td class="bad">2 %</td></tr><tr><td><b>EPS in 3 years</b></td><td>Rs 39</td><td>Rs 21</td></tr><tr><td><b>P/E in 3 years at Rs 400</b></td><td class="good">10: cheap</td><td class="bad">19: still the same</td></tr><tr><td><b>PEG</b> (P/E ÷ growth)</td><td class="good">0.8: backed</td><td class="bad">10: not backed</td></tr></tbody></table></div>
+</div>
+<div>
+<p><b>PEG</b> puts the two together: P/E divided by the yearly profit growth in %.</p>
+<div class="eq"><span>P/E</span><i>÷</i><span>Profit growth %</span><i>=</i><span class="r">PEG</span></div>
+<p>Company A's high P/E is paid back by its growth: in three years the same price is only 10 times its profit. Company B never grows into its price.</p>
+<div class="rule"><b>What we look for</b>PEG around 1 or below: the P/E is backed by growth. A high P/E with little or no growth is the most common way to overpay.</div>
+<p class="cap">Use growth over several years, not one lucky quarter.</p>
+</div>
+</div></div></section>
+
+<section class="band" id="pb"><div class="in">
+<p class="num">Lesson 5</p>
+<h2>Book value and P/B: what the company owns</h2>
+<div class="two">
+<div>
+<p><b>Net worth</b> is everything the company owns minus everything it owes. In the report it is paid-up capital plus <b>reserves</b> (profits kept over the years).</p>
+<p><b>Book value per share</b> is that net worth split across the shares. Think of it as what each share would get if the company stopped and paid everyone back.</p>
+<div class="eq"><span>Net worth</span><i>÷</i><span>Number of shares</span><i>=</i><span class="r">Book value per share</span></div>
+<p><b>P/B (price to book)</b> compares the price with that book value.</p>
+<div class="eq"><span>Market price</span><i>÷</i><span>Book value per share</span><i>=</i><span class="r">P/B</span></div>
+<p>P/B is most useful for banks and finance companies, whose business is money itself.</p>
+<div class="rule"><b>What we look for</b>P/B at or below the sector median.</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 1,000 cr capital</span><i>+</i><span>Rs 800 cr reserves</span><i>=</i><span class="r">Rs 1,800 cr net worth</span></div>
+<div class="eq"><span>Rs 1,800 crore</span><i>÷</i><span>10 crore shares</span><i>=</i><span class="r">Rs 180 a share</span></div>
+<div class="eq"><span>Rs 400</span><i>÷</i><span>Rs 180</span><i>=</i><span class="r">P/B 2.2</span></div>
+<p>You pay Rs 2.2 for every Rs 1 the bank owns. The bank median is 2.4, so this is fair.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="roe"><div class="in">
+<p class="num">Lesson 6</p>
+<h2>ROE and ROA: how well it uses the money</h2>
+<div class="two">
+<div>
+<p><b>ROE (return on equity)</b> asks: for every Rs 100 the owners have in the business, how much profit did it make this year?</p>
+<div class="eq"><span>Net profit</span><i>÷</i><span>Net worth</span><i>×</i><span>100</span><i>=</i><span class="r">ROE %</span></div>
+<p>Two companies can make the same profit. The one that needs less money to make it is the better business.</p>
+<p>Compare ROE with the same sector and with the company's own past years. A falling ROE means the business is getting less efficient, even if profit still rises.</p>
+<div class="rule"><b>What we look for</b>A steady or rising ROE, at or above its sector.</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 200 crore</span><i>÷</i><span>Rs 1,800 crore</span><i>=</i><span class="r">ROE 11 %</span></div>
+<p>Every Rs 100 of owners' money earned Rs 11 this year.</p>
+</div>
+</div>
+
+<h3 style="margin-top:32px">ROA: profit on everything the company uses</h3>
+<div class="two">
+<div>
+<p>A bank does not work only with its owners' money. Most of the money it lends is <b>depositors' money</b>. <b>ROA (return on assets)</b> measures profit on <b>all</b> the money in the business, own and borrowed.</p>
+<div class="eq"><span>Net profit</span><i>÷</i><span>Total assets</span><i>×</i><span>100</span><i>=</i><span class="r">ROA %</span></div>
+<h3>Own money vs depositors' money: leverage</h3>
+<p>How many rupees the company works with for every Rs 1 of its own is called <b>leverage</b> (also <b>equity multiplier</b>).</p>
+<div class="eq"><span>Total assets</span><i>÷</i><span>Net worth</span><i>=</i><span class="r">Leverage</span></div>
+<p>It links the two returns: <b>ROE = ROA × leverage</b>. A high ROE can come from a good business (high ROA) or from a lot of borrowed money (high leverage). The second is riskier, so always read ROA beside ROE.</p>
+<h3>How much of the deposits it lends: CD ratio</h3>
+<div class="eq"><span>Loans</span><i>÷</i><span>Deposits</span><i>×</i><span>100</span><i>=</i><span class="r">CD ratio %</span></div>
+<p>The <b>credit to deposit (CD) ratio</b> shows how much of the depositors' money the bank has lent out. Too low: money sits idle and earns little. Too close to the central bank's limit: the bank cannot lend more until deposits grow.</p>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 1,800 cr own money</span><i>+</i><span>Rs 18,200 cr deposits and borrowing</span><i>=</i><span class="r">Rs 20,000 cr assets</span></div>
+<div class="eq"><span>Rs 200 cr</span><i>÷</i><span>Rs 20,000 cr</span><i>=</i><span class="r">ROA 1 %</span></div>
+<div class="eq"><span>Rs 20,000 cr</span><i>÷</i><span>Rs 1,800 cr</span><i>=</i><span class="r">Leverage 11</span></div>
+<p>ROA 1 % × leverage 11 = ROE 11 %. The bank works with Rs 11 for every Rs 1 of its own.</p>
+<div class="eq"><span>Rs 15,000 cr loans</span><i>÷</i><span>Rs 17,500 cr deposits</span><i>=</i><span class="r">CD ratio 86 %</span></div>
+</div>
+</div>
+
+<h3 style="margin-top:32px">A P/B must be backed by ROE and ROA</h3>
+<div class="two">
+<div>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>Bank X</th><th>Bank Y</th></tr></thead><tbody><tr><td><b>Price</b></td><td>Rs 400</td><td>Rs 400</td></tr><tr><td><b>Book value per share</b></td><td>Rs 200</td><td>Rs 200</td></tr><tr><td><b>P/B</b></td><td>2.0</td><td>2.0</td></tr><tr><td><b>ROE</b></td><td class="good">16 %</td><td class="bad">6 %</td></tr><tr><td><b>ROA</b></td><td class="good">1.6 %</td><td class="bad">0.6 %</td></tr><tr><td><b>EPS</b> (book value × ROE)</td><td>Rs 32</td><td>Rs 12</td></tr><tr><td><b>P/E</b></td><td class="good">12.5: fair</td><td class="bad">33: expensive</td></tr></tbody></table></div>
+</div>
+<div>
+<p>Same price, same book value, same P/B. But Bank X turns every Rs 100 of owners' money into Rs 16 of profit, and Bank Y into only Rs 6. Paying twice the book value is fair for X and expensive for Y.</p>
+<div class="eq"><span>P/B</span><i>÷</i><span>ROE</span><i>=</i><span class="r">P/E</span></div>
+<div class="rule"><b>What we look for</b>A higher P/B is only fair with a higher ROE, and that ROE should come with a healthy ROA, not just more borrowing. Low P/B with weak ROE is cheap for a reason.</div>
+</div>
+</div></div></section>
+
+<section class="band" id="div"><div class="in">
+<p class="num">Lesson 7</p>
+<h2>Dividends: what the company pays you</h2>
+<p>A company shares its profit in three ways. Only one is money in your hand.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kind</th><th>What you get</th><th>Example on 100 shares</th><th>Is it free?</th></tr></thead>
+<tbody>
+<tr><td><b>Cash dividend</b></td><td>Money, as a % of the Rs 100 face value</td><td>10 % cash = Rs 10 a share = Rs 1,000 (before tax)</td><td>Yes, real money</td></tr>
+<tr><td><b>Bonus share</b></td><td>Extra shares, as a % of what you hold</td><td>5 % bonus = 5 more shares, 105 in total</td><td>No: the price drops to match, about Rs 400 → Rs 381</td></tr>
+<tr><td><b>Right share</b></td><td>The right to <b>buy</b> new shares, usually at Rs 100</td><td>1:1 right = you may buy 100 more for Rs 10,000</td><td>No: you pay for them</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3>Dividend yield</h3>
+<div class="eq"><span>Cash per share</span><i>÷</i><span>Market price</span><i>×</i><span>100</span><i>=</i><span class="r">Yield %</span></div>
+<p>Example Bank: Rs 10 ÷ Rs 400 = <b>2.5 %</b> a year in cash. Notice the yield is counted on the price <b>you</b> pay, not on the Rs 100 face value. "10 % dividend" sounds bigger than it is.</p>
+<h3>Watch out for</h3>
+<ul>
+<li><b>Bonus every year while EPS falls:</b> the same profit is split over more and more shares.</li>
+<li><b>Right shares again and again:</b> the company keeps asking owners for money.</li>
+</ul>
+</div>
+<div>
+<h3>Book closure: the date that decides who gets it</h3>
+<ol class="steps">
+<li>The company announces a dividend and a <b>book closure date</b>.</li>
+<li>Whoever is on the shareholder list on that date gets the dividend.</li>
+<li>Shares take time to settle into your name, so you must buy <b>at least 3 trading days before</b> the book closure.</li>
+<li>After the book closure the price usually drops by about the value paid out.</li>
+</ol>
+<div class="rule"><b>What we look for</b>A cash or bonus dividend in at least 2 of the last 3 years: the profit is real enough to share.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="safe"><div class="in">
+<p class="num">Lesson 8</p>
+<h2>Safety: can it survive a bad year?</h2>
+<p>A cheap share in a fragile company is not cheap. The safety check is different for each kind of business.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Business</th><th>The number to check</th><th>Safe</th><th>Risky</th></tr></thead>
+<tbody>
+<tr><td><b>Banks, finance, microfinance</b></td><td><b>Bad loans (NPL)</b>: the share of its lending that borrowers are not paying back</td><td>Under 5 %</td><td>10 % or more</td></tr>
+<tr><td></td><td><b>Safety cushion (capital adequacy)</b>: the bank's own money compared with the risk in its loans</td><td>Above the central bank's minimum: 11 % for banks and finance, 8 % for microfinance</td><td>Below the minimum</td></tr>
+<tr><td><b>Hydropower</b></td><td>Is it producing and selling power? <b>Debt to equity</b>: loans compared with owners' money</td><td>Selling power, loans under 2 times owners' money</td><td>Loans 4 times owners' money or more</td></tr>
+<tr><td><b>Everyone else</b></td><td><b>Debt to equity</b> and <b>profit margin</b> (profit out of every Rs 100 of sales)</td><td>Loans under owners' money, margin above zero</td><td>Loans more than double owners' money</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="ex"><b>Example Bank Ltd</b>
+<p>Bad loans 2.8 %: under 5 %, safe.<br>Safety cushion 12.9 %: above the 11 % minimum, safe.</p>
+</div>
+<div class="rule"><b>What we look for</b>Safe on its own sector's test. Risky on it: <b>Avoid</b>, however cheap the price looks.</div>
+</div>
+
+<h3 style="margin-top:32px">The reserve that covers bad loans first: loan loss provision</h3>
+<div class="two">
+<div>
+<p>A bank does not wait for a bad loan to be lost. It sets money aside <b>before</b> counting profit, so that if borrowers never pay, the loss is already paid for. That money is the <b>loan loss provision</b>.</p>
+<p>How much of the bad loans it covers is the <b>provision coverage</b>.</p>
+<div class="eq"><span>Loan loss provision</span><i>÷</i><span>Bad loans (NPL)</span><i>×</i><span>100</span><i>=</i><span class="r">Coverage %</span></div>
+<div class="rule"><b>What we look for</b>Coverage of 100 % or more: every rupee of bad loans is already covered. Low coverage means a future quarter may have to take the hit out of profit.</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 15,000 cr loans</span><i>×</i><span>2.8 %</span><i>=</i><span class="r">Rs 420 cr bad loans</span></div>
+<div class="eq"><span>Rs 500 cr provision</span><i>÷</i><span>Rs 420 cr</span><i>=</i><span class="r">Coverage 119 %</span></div>
+<p>The bank has already set aside more than its bad loans. If every one of them were lost, its profit would not take a new hit.</p>
+</div>
+</div></div></section>
+
+<section class="band" id="check"><div class="in">
+<p class="num">Lesson 9</p>
+<h2>Put it together: Own, Watch or Avoid</h2>
+<div class="two">
+<div>
+<h3>Own: every one of these passes</h3>
+<ol class="steps">
+<li>EPS above zero.</li>
+<li>Last 4 quarters' EPS at least as high as the 4 before.</li>
+<li>P/E at or below the sector median.</li>
+<li>P/B at or below the sector median.</li>
+<li>A cash or bonus dividend in 2 of the last 3 years.</li>
+<li>Safe on its sector's safety test.</li>
+</ol>
+</div>
+<div>
+<h3>Avoid: any one of these</h3>
+<ul>
+<li>EPS zero or negative.</li>
+<li>Risky on its sector's safety test.</li>
+<li>P/E more than double the sector median.</li>
+</ul>
+<h3>Watch: everything in between</h3>
+<p>Not bad, but at least one Own rule fails. Name the rule that fails and keep checking it each quarter.</p>
+<div class="rule"><b>Missing data</b>If a number is not available, the rule counts as <b>not passed</b>. Never assume a company is good because you could not check it.</div>
+</div>
+</div>
+
+<div class="rule" style="margin-top:22px"><b>Before you buy, three extra checks</b>Is the P/E backed by profit growth (PEG around 1 or below)? Is the P/B backed by ROE, with a healthy ROA? For a bank, is the provision coverage 100 % or more? These are not part of the Own / Watch / Avoid verdict, but a strong company should pass them.</div></div></section>
+
+<section class="band" id="trade"><div class="in">
+<p class="num">Lesson 10</p>
+<h2>Investing and trading look for different things</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Investing</th><th>Trading</th></tr></thead>
+<tbody>
+<tr><td><b>Time held</b></td><td>Years</td><td>Days to weeks</td></tr>
+<tr><td><b>Where profit comes from</b></td><td>The business growing, plus dividends</td><td>The price moving</td></tr>
+<tr><td><b>Main question</b></td><td>Is this a strong company at a fair price?</td><td>Is the price about to move, and can I get out easily?</td></tr>
+<tr><td><b>Fundamentals</b></td><td>The whole checklist (lesson 9)</td><td>A filter only: skip the Avoid list, so a bad report cannot surprise you</td></tr>
+<tr><td><b>Must also check</b></td><td>Dividend history, safety, growth over several years</td><td>How much is traded each day, how far it moves in a normal day, costs, the chart</td></tr>
+<tr><td><b>Timing</b></td><td>Buy in parts when the price is fair</td><td>Enter only on a chart signal (see the market structure course)</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3>What a trader adds to the checklist</h3>
+<ul>
+<li><b>Liquidity:</b> enough shares traded every day that you can sell when you want. A strong company that trades a few lakh rupees a day can trap you.</li>
+<li><b>Daily range:</b> how far it usually moves in a day. A share that moves 0.5 % a day cannot pay for the costs of a short trade.</li>
+<li><b>Costs:</b> broker commission, fees and tax take around 1 % for a buy and a sell together. A trade must aim well beyond that.</li>
+<li><b>Calendar:</b> results days and book closures move prices. Know the dates before you enter.</li>
+</ul>
+</div>
+<div>
+<h3>Honest warnings</h3>
+<ul>
+<li>A strong company can still fall for months. A good company bought at a bad time is a bad trade.</li>
+<li>A "cheap" P/E can be cheap for a reason: profit about to drop, bad loans hidden in next quarter's report.</li>
+<li>The numbers are only as good as the latest report. Re-check every quarter.</li>
+</ul>
+<div class="rule"><b>The rule</b>Investor: the checklist chooses, the price only needs to be fair. Trader: the checklist only removes the dangerous ones; the chart chooses.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="in">
+<p class="num">Check yourself</p>
+<h2>Ten questions</h2>
+<p>Work each one out before you open it.</p>
+<div id="qs"></div>
+</div></section>
+
+<section class="band" id="words"><div class="in">
+<h2>Words used in this course</h2>
+<dl id="gl"></dl>
+</div></section>
+
+<footer class="band"><div class="in">The Own / Watch / Avoid rules here are the same rules the company card in the charting software applies. All company figures on this page are examples for learning, not advice on any real share.<p style="margin-top:12px">A free course by <a href="/">Robin Devkota</a>. <a href="/links">Follow for more</a></p></div></footer>
+
+</div>
+<div id="ne" lang="ne" hidden>
+<header class="band"><div class="in">
+<h1>बलियो र कमजोर कम्पनी कसरी छुट्याउने</h1>
+<p class="lead">पाँच प्रश्नले यसको उत्तर दिन्छ: कम्पनीले नाफा कमाउँछ कि कमाउँदैन, नाफा बढ्दैछ कि छैन, price ठीक छ कि छैन, तपाईंलाई dividend दिन्छ कि दिँदैन, र कम्पनी सुरक्षित छ कि छैन। Trader ले छैटौं प्रश्न थप्छन्: सजिलै किन्न र बेच्न सकिन्छ कि सकिँदैन। यो course ले ती प्रश्नपछाडिका हरेक अंक सजिलो भाषामा बुझाउँछ, र एउटै उदाहरण कम्पनीमा सुरुदेखि अन्त्यसम्म हिसाब गरेर देखाउँछ।</p>
+<div class="hero">
+ <div>
+  <div class="cc" aria-label="उदाहरण कम्पनीको card">
+   <header><b>Example Bank Ltd</b><span>Price Rs 400</span></header>
+   <div class="row"><span class="tick t-ok">✓</span><div>नाफा कमाउँछ<small>EPS प्रति share Rs 20</small></div><span>पाठ 2</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>नाफा बढ्दैछ<small>पछिल्ला 4 quarter Rs 20, त्यसअघि Rs 17</small></div><span>पाठ 3</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>नाफाको हिसाबले price ठीक<small>P/E 20, bank हरूको सामान्य 22</small></div><span>पाठ 4</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>सम्पत्तिको हिसाबले price ठीक<small>P/B 2.2, bank हरूको सामान्य 2.4</small></div><span>पाठ 5</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>शेयरधनीलाई दिन्छ<small>पछिल्ला 3 वर्षमध्ये 3 वर्ष dividend</small></div><span>पाठ 7</span></div>
+   <div class="row"><span class="tick t-ok">✓</span><div>सुरक्षित<small>खराब कर्जा 2.8 %, सुरक्षा कुसन 12.9 %</small></div><span>पाठ 8</span></div>
+   <footer><span>छवटै पास</span><span class="verdict">किन्न लायक (Own)</span></footer>
+  </div>
+  <p class="cap">Example Bank Ltd काल्पनिक कम्पनी हो। यसका अंकहरू वास्तविक जस्तै छन् र हरेक पाठमा प्रयोग गरिएका छन्।</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">यो course पछि तपाईं के गर्न सक्नुहुन्छ</h3>
+  <ul>
+   <li>कम्पनीको report पढेर कुन अंक महत्त्वपूर्ण छन् भनेर थाहा पाउन।</li>
+   <li>EPS, P/E, book value, P/B र ROE आफैं निकाल्न।</li>
+   <li>Cash dividend, bonus share र right share ले वास्तवमा के दिन्छ भनेर बुझ्न।</li>
+   <li>जोखिममा रहेको bank वा ऋणमा डुबेको कम्पनी चिन्न।</li>
+   <li>जुनसुकै कम्पनीलाई <b>Own</b>, <b>Watch</b> वा <b>Avoid</b> मा छुट्याउन।</li>
+   <li>राख्नका लागि (<b>own</b>) राम्रो कम्पनी <b>trade</b> गर्नका लागि सधैं राम्रो हुँदैन भनेर बुझ्न।</li>
+  </ul>
+  <div class="rule"><b>सम्झनुपर्ने एउटा कुरा</b><mark>Fundamentals ले के किन्ने भन्छ। Chart ले कहिले किन्ने भन्छ।</mark></div>
+ </div>
+</div>
+<nav class="scroll" aria-label="पाठहरू">
+ <a href="#share-ne">1 Share</a><a href="#eps-ne">2 नाफा र EPS</a><a href="#growth-ne">3 वृद्धि</a><a href="#pe-ne">4 P/E</a><a href="#pb-ne">5 Book value र P/B</a><a href="#roe-ne">6 ROE र ROA</a><a href="#div-ne">7 Dividend</a><a href="#safe-ne">8 सुरक्षा</a><a href="#check-ne">9 Checklist</a><a href="#trade-ne">10 Invest र trade</a><a href="#quiz-ne">Quiz</a><a href="#words-ne">शब्दहरू</a>
+</nav>
+</div></header>
+
+<section class="band" id="share-ne"><div class="in">
+<p class="num">पाठ 1</p>
+<h2>Share भनेको व्यवसायको सानो टुक्रा हो</h2>
+<div class="two">
+<div>
+<p>एउटा share किन्दा तपाईं कम्पनीको सानो भागको मालिक बन्नुहुन्छ: यसको नाफा, यससँग भएका सबै कुरा, र यसले तिर्नुपर्ने सबै ऋणको एक भाग।</p>
+<p>शेयरधनीहरूले कम्पनीमा हालेको सुरुको कुल पैसालाई <b>paid-up capital</b> भनिन्छ। नेपालमा प्रायः हरेक share को <b>face value</b> Rs 100 हुन्छ। Face value कहिल्यै बदलिँदैन। <b>Market price</b> हरेक दिन बदलिन्छ, किनभने आज किन्नेहरूले जति तिर्न तयार छन् त्यही नै market price हो।</p>
+<div class="rule"><b>सम्झनुहोस्</b>Face value भनेको share जारी हुँदाको मूल्य हो। Market price भनेको अहिले मान्छेले तिर्ने मूल्य हो। Dividend face value मा गनिन्छ।</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>10 करोड shares</span><i>×</i><span>Rs 100 face value</span><i>=</i><span class="r">Rs 1,000 करोड paid-up capital</span></div>
+<p>तपाईंसँग 100 shares छन् भने, तपाईं bank का 10 करोड टुक्रामध्ये 100 टुक्राको मालिक हुनुहुन्छ।</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="eps-ne"><div class="in">
+<p class="num">पाठ 2</p>
+<h2>EPS: हरेक share ले कति नाफा कमाउँछ</h2>
+<div class="two">
+<div>
+<p><b>Net profit</b> भनेको सबै खर्च, ब्याज र कर तिरेपछि बाँकी रहेको रकम हो। यो पैसा शेयरधनीहरूको हो।</p>
+<p><b>EPS (earnings per share)</b> ले त्यो नाफालाई सबै shares मा बाँड्छ, ताकि तपाईंको एउटा share ले कति कमायो भनेर देख्न सकियोस्।</p>
+<div class="eq"><span>Net profit</span><i>÷</i><span>Shares को संख्या</span><i>=</i><span class="r">EPS</span></div>
+<p><b>Quarterly report:</b> कम्पनीहरूले हरेक तीन महिनामा report निकाल्छन्। त्यसमा EPS प्रायः <b>annualised</b> हुन्छ, अर्थात् पूरा वर्षको बनाइएको हुन्छ। छ महिनाको Rs 100 करोड नाफालाई वर्षको Rs 200 करोड देखाइन्छ।</p>
+<div class="rule"><b>हामी के हेर्छौं</b>EPS शून्यभन्दा माथि। EPS शून्य वा negative भएको कम्पनी घाटामा छ: <b>Avoid</b>।</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 200 करोड नाफा</span><i>÷</i><span>10 करोड shares</span><i>=</i><span class="r">EPS Rs 20</span></div>
+<p>यस वर्ष हरेक share ले Rs 20 नाफा कमायो। Bank ले यो सबै तपाईंलाई दिँदैन।</p>
+<h3>Rs 200 करोड नाफा कहाँ जान्छ</h3>
+<div class="split" aria-hidden="true"><div style="width:20.0%;background:#c9c9c4">40</div><div style="width:10.0%;background:#f0a35e">20</div><div style="width:2.0%;background:#e3e3df"></div><div style="width:18.0%;background:#9fcfb6">36</div><div style="width:50.0%;background:#ffe600">100</div></div>
+<div class="legend"><i style="background:#c9c9c4"></i><span>कानुनले bank लाई राख्न लगाउने general reserve (नाफाको 20 %)</span><span>Rs 40 करोड</span><i style="background:#f0a35e"></i><span>केन्द्रीय बैंकले माग्ने थप reserve, मुख्य गरी जोखिमपूर्ण र खराब कर्जा ढाक्न</span><span>Rs 20 करोड</span><i style="background:#e3e3df"></i><span>अरू अनिवार्य कोष (कर्मचारी, सामाजिक उत्तरदायित्व)</span><span>Rs 4 करोड</span><i style="background:#9fcfb6"></i><span>व्यवसाय बढाउन राखिएको</span><span>Rs 36 करोड</span><i style="background:#ffe600"></i><span>Cash dividend को रूपमा बाँडिएको: प्रति share Rs 10</span><span>Rs 100 करोड</span></div>
+<p>तिर्न नसकिएका कर्जाका लागि छुट्याइने पैसा त net profit गन्नु <b>अघि नै</b> घटाइन्छ। Bonus share पनि कम्पनीले राखेको नाफाबाटै बनाइन्छ, नयाँ पैसाबाट होइन। अरू प्रकारका कम्पनीमा अनिवार्य reserve कम हुन्छ, तर कुरा उही हो।</p>
+<div class="rule"><b>त्यसैले सम्झनुहोस्</b>EPS Rs 20 भनेको तपाईंले Rs 20 पाउनुहुन्छ भन्ने <b>होइन</b>। यो उदाहरणमा तपाईंले Rs 10 cash पाउनुहुन्छ; बाँकी कम्पनीभित्रै रहन्छ, जसले book value र भविष्यको नाफा बढाउनुपर्छ।</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="growth-ne"><div class="in">
+<p class="num">पाठ 3</p>
+<h2>वृद्धि: नाफा बढ्दैछ कि छैन?</h2>
+<div class="two">
+<div>
+<p>एक वर्ष राम्रो हुनु भाग्य पनि हुन सक्छ। तपाईंलाई निरन्तर बढिरहने नाफा चाहिन्छ। <b>पछिल्ला चार quarter</b> लाई <b>त्यसअघिका चार quarter</b> सँग तुलना गर्नुहोस्।</p>
+<ul>
+ <li><b>बढ्दै:</b> व्यवसाय बलियो हुँदैछ। राम्रो संकेत।</li>
+ <li><b>घट्दै:</b> किन्नुअघि कारण पत्ता लगाउनुहोस्। एक पटकको घाटा र व्यवसाय नै सानो हुँदै जानु फरक कुरा हुन्।</li>
+</ul>
+<p>नाफा कहाँबाट आयो त्यो पनि हेर्नुहोस्। एक पटकको आम्दानी, जस्तै भवन बेचेर आएको पैसा, ले एक वर्ष राम्रो देखाउँछ तर फेरि दोहोरिँदैन।</p>
+<div class="rule"><b>हामी के हेर्छौं</b>पछिल्ला चार quarter को EPS त्यसअघिका चार quarter भन्दा कम्तीमा बराबर।</div>
+</div>
+<div class="ex"><b>Example Bank Ltd, वर्षअनुसार EPS</b>
+<div class="bars" id="gbars-ne"></div>
+<p>अहिले Rs 20, पहिले Rs 17: बढ्दै।</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="pe-ne"><div class="in">
+<p class="num">पाठ 4</p>
+<h2>P/E: तपाईं कति वर्षको नाफाको मूल्य तिर्दै हुनुहुन्छ</h2>
+<div class="two">
+<div>
+<p><b>P/E (price to earnings)</b> ले share ले कमाउने नाफाको तुलनामा यो कति महँगो छ भन्छ।</p>
+<div class="eq"><span>Market price</span><i>÷</i><span>EPS</span><i>=</i><span class="r">P/E</span></div>
+<p>P/E 20 भनेको वर्षको Rs 1 नाफाका लागि तपाईं Rs 20 तिर्दै हुनुहुन्छ। नाफा कहिल्यै नबदलिए, share ले आफ्नो मूल्य फिर्ता कमाउन 20 वर्ष लाग्छ।</p>
+<p><b>एउटै sector भित्र मात्र तुलना गर्नुहोस्।</b> Bank, hydropower, insurance र manufacturing सबैको आफ्नै सामान्य P/E हुन्छ। P/E 40 को hydro र P/E 20 को bank लाई सिधै तुलना गर्न मिल्दैन। Sector को <b>median</b> प्रयोग गर्नुहोस्: सबै कम्पनीलाई लाइनमा राख्दा बीचमा पर्ने कम्पनी।</p>
+<div class="rule"><b>हामी के हेर्छौं</b>P/E sector median बराबर वा कम: ठीक वा सस्तो। P/E sector median को <b>दोब्बर</b>भन्दा बढी: धेरै महँगो, <b>Avoid</b>।</div>
+</div>
+<div class="ex"><b>Example Bank Ltd अरू bank सँग तुलना</b>
+<div class="eq"><span>Rs 400</span><i>÷</i><span>Rs 20</span><i>=</i><span class="r">P/E 20</span></div>
+<div class="bars" id="pebars-ne"></div>
+<p>Bank median 22 भन्दा कम: ठीक। 44 नाघ्यो भने धेरै महँगो हुन्थ्यो।</p>
+<p class="cap">यहाँका sector median उदाहरणका अंक हुन्; यी हरेक दिन बदलिन्छन्।</p>
+</div>
+</div>
+
+<h3 style="margin-top:32px">P/E लाई नाफाको वृद्धिले धान्नुपर्छ</h3>
+<div class="two">
+<div>
+<p>दुई कम्पनीको <b>P/E उस्तै</b> भए पनि किन्न लायक हुनेमा धेरै फरक हुन सक्छ। मुख्य कुरा: त्यो price लायकको गतिमा नाफा बढ्दैछ कि छैन।</p>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>कम्पनी A</th><th>कम्पनी B</th></tr></thead><tbody><tr><td><b>Price</b></td><td>Rs 400</td><td>Rs 400</td></tr><tr><td><b>अहिलेको EPS</b></td><td>Rs 20</td><td>Rs 20</td></tr><tr><td><b>अहिलेको P/E</b></td><td>20</td><td>20</td></tr><tr><td><b>वर्षको नाफा वृद्धि</b></td><td class="good">25 %</td><td class="bad">2 %</td></tr><tr><td><b>3 वर्षपछि EPS</b></td><td>Rs 39</td><td>Rs 21</td></tr><tr><td><b>3 वर्षपछि Rs 400 मा P/E</b></td><td class="good">10: सस्तो</td><td class="bad">19: उस्तै</td></tr><tr><td><b>PEG</b> (P/E ÷ वृद्धि)</td><td class="good">0.8: धानिएको</td><td class="bad">10: नधानिएको</td></tr></tbody></table></div>
+</div>
+<div>
+<p><b>PEG</b> ले दुवैलाई जोड्छ: P/E लाई वर्षको नाफा वृद्धि (%) ले भाग गर्ने।</p>
+<div class="eq"><span>P/E</span><i>÷</i><span>नाफा वृद्धि %</span><i>=</i><span class="r">PEG</span></div>
+<p>कम्पनी A को उच्च P/E उसको वृद्धिले तिर्छ: तीन वर्षमा उही price उसको नाफाको 10 गुणा मात्र हुन्छ। कम्पनी B कहिल्यै आफ्नो price सम्म पुग्दैन।</p>
+<div class="rule"><b>हामी के हेर्छौं</b>PEG करिब 1 वा कम: P/E वृद्धिले धानिएको छ। वृद्धि नभएको उच्च P/E धेरै तिर्ने सबैभन्दा सामान्य तरिका हो।</div>
+<p class="cap">एउटा राम्रो quarter होइन, धेरै वर्षको वृद्धि प्रयोग गर्नुहोस्।</p>
+</div>
+</div></div></section>
+
+<section class="band" id="pb-ne"><div class="in">
+<p class="num">पाठ 5</p>
+<h2>Book value र P/B: कम्पनीसँग के छ</h2>
+<div class="two">
+<div>
+<p><b>Net worth</b> भनेको कम्पनीसँग भएका सबै कुराबाट यसले तिर्नुपर्ने सबै ऋण घटाएपछि बाँकी रकम हो। Report मा यो paid-up capital र <b>reserves</b> (वर्षौंदेखि राखिएको नाफा) को जोड हो।</p>
+<p><b>Book value per share</b> भनेको त्यो net worth लाई सबै shares मा बाँडेको रकम हो। कम्पनी बन्द भएर सबैलाई पैसा फिर्ता गर्दा हरेक share ले के पाउँथ्यो भनेर सोच्नुहोस्।</p>
+<div class="eq"><span>Net worth</span><i>÷</i><span>Shares को संख्या</span><i>=</i><span class="r">Book value per share</span></div>
+<p><b>P/B (price to book)</b> ले price लाई त्यो book value सँग तुलना गर्छ।</p>
+<div class="eq"><span>Market price</span><i>÷</i><span>Book value per share</span><i>=</i><span class="r">P/B</span></div>
+<p>P/B bank र finance कम्पनीका लागि सबैभन्दा उपयोगी हुन्छ, किनभने तिनीहरूको व्यवसाय नै पैसा हो।</p>
+<div class="rule"><b>हामी के हेर्छौं</b>P/B sector median बराबर वा कम।</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 1,000 करोड capital</span><i>+</i><span>Rs 800 करोड reserves</span><i>=</i><span class="r">Rs 1,800 करोड net worth</span></div>
+<div class="eq"><span>Rs 1,800 करोड</span><i>÷</i><span>10 करोड shares</span><i>=</i><span class="r">प्रति share Rs 180</span></div>
+<div class="eq"><span>Rs 400</span><i>÷</i><span>Rs 180</span><i>=</i><span class="r">P/B 2.2</span></div>
+<p>Bank सँग भएको हरेक Rs 1 का लागि तपाईं Rs 2.2 तिर्दै हुनुहुन्छ। Bank median 2.4 छ, त्यसैले यो ठीक छ।</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="roe-ne"><div class="in">
+<p class="num">पाठ 6</p>
+<h2>ROE र ROA: पैसा कति राम्रोसँग प्रयोग हुन्छ</h2>
+<div class="two">
+<div>
+<p><b>ROE (return on equity)</b> ले सोध्छ: शेयरधनीको व्यवसायमा भएको हरेक Rs 100 बाट यो वर्ष कति नाफा भयो?</p>
+<div class="eq"><span>Net profit</span><i>÷</i><span>Net worth</span><i>×</i><span>100</span><i>=</i><span class="r">ROE %</span></div>
+<p>दुई कम्पनीले उस्तै नाफा कमाउन सक्छन्। त्यो नाफा कमाउन कम पैसा चाहिने कम्पनी राम्रो व्यवसाय हो।</p>
+<p>ROE लाई उही sector र कम्पनीकै विगतका वर्षसँग तुलना गर्नुहोस्। नाफा बढ्दै गए पनि ROE घट्दै जानु भनेको व्यवसाय कम कुशल हुँदै जानु हो।</p>
+<div class="rule"><b>हामी के हेर्छौं</b>स्थिर वा बढ्दो ROE, आफ्नो sector बराबर वा माथि।</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 200 करोड</span><i>÷</i><span>Rs 1,800 करोड</span><i>=</i><span class="r">ROE 11 %</span></div>
+<p>शेयरधनीको हरेक Rs 100 ले यो वर्ष Rs 11 कमायो।</p>
+</div>
+</div>
+
+<h3 style="margin-top:32px">ROA: कम्पनीले प्रयोग गर्ने सबै पैसामा नाफा</h3>
+<div class="two">
+<div>
+<p>Bank ले शेयरधनीको पैसाले मात्र काम गर्दैन। यसले दिने धेरैजसो कर्जा <b>निक्षेपकर्ताको (depositor) पैसा</b> हो। <b>ROA (return on assets)</b> ले व्यवसायमा भएको <b>सबै</b> पैसामा, आफ्नो र अरूको, कति नाफा भयो भनेर नाप्छ।</p>
+<div class="eq"><span>Net profit</span><i>÷</i><span>Total assets</span><i>×</i><span>100</span><i>=</i><span class="r">ROA %</span></div>
+<h3>आफ्नो पैसा र निक्षेपकर्ताको पैसा: leverage</h3>
+<p>आफ्नो हरेक Rs 1 का लागि कम्पनीले कति रुपैयाँसँग काम गर्छ, त्यसलाई <b>leverage</b> (वा <b>equity multiplier</b>) भनिन्छ।</p>
+<div class="eq"><span>Total assets</span><i>÷</i><span>Net worth</span><i>=</i><span class="r">Leverage</span></div>
+<p>यसले दुई return जोड्छ: <b>ROE = ROA × leverage</b>। उच्च ROE राम्रो व्यवसायबाट (उच्च ROA) वा धेरै अरूको पैसाबाट (उच्च leverage) आउन सक्छ। दोस्रो बढी जोखिमपूर्ण हो, त्यसैले ROE सँगै सधैं ROA पनि हेर्नुहोस्।</p>
+<h3>निक्षेपको कति कर्जा दिइयो: CD ratio</h3>
+<div class="eq"><span>कर्जा</span><i>÷</i><span>निक्षेप</span><i>×</i><span>100</span><i>=</i><span class="r">CD ratio %</span></div>
+<p><b>Credit to deposit (CD) ratio</b> ले निक्षेपकर्ताको पैसामध्ये bank ले कति कर्जा दियो भनेर देखाउँछ। धेरै कम: पैसा थन्किएर कम कमाउँछ। केन्द्रीय बैंकको सीमाको धेरै नजिक: निक्षेप नबढेसम्म bank ले थप कर्जा दिन सक्दैन।</p>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 1,800 करोड आफ्नो पैसा</span><i>+</i><span>Rs 18,200 करोड निक्षेप र ऋण</span><i>=</i><span class="r">Rs 20,000 करोड assets</span></div>
+<div class="eq"><span>Rs 200 करोड</span><i>÷</i><span>Rs 20,000 करोड</span><i>=</i><span class="r">ROA 1 %</span></div>
+<div class="eq"><span>Rs 20,000 करोड</span><i>÷</i><span>Rs 1,800 करोड</span><i>=</i><span class="r">Leverage 11</span></div>
+<p>ROA 1 % × leverage 11 = ROE 11 %। Bank ले आफ्नो हरेक Rs 1 का लागि Rs 11 सँग काम गर्छ।</p>
+<div class="eq"><span>Rs 15,000 करोड कर्जा</span><i>÷</i><span>Rs 17,500 करोड निक्षेप</span><i>=</i><span class="r">CD ratio 86 %</span></div>
+</div>
+</div>
+
+<h3 style="margin-top:32px">P/B लाई ROE र ROA ले धान्नुपर्छ</h3>
+<div class="two">
+<div>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>Bank X</th><th>Bank Y</th></tr></thead><tbody><tr><td><b>Price</b></td><td>Rs 400</td><td>Rs 400</td></tr><tr><td><b>Book value per share</b></td><td>Rs 200</td><td>Rs 200</td></tr><tr><td><b>P/B</b></td><td>2.0</td><td>2.0</td></tr><tr><td><b>ROE</b></td><td class="good">16 %</td><td class="bad">6 %</td></tr><tr><td><b>ROA</b></td><td class="good">1.6 %</td><td class="bad">0.6 %</td></tr><tr><td><b>EPS</b> (book value × ROE)</td><td>Rs 32</td><td>Rs 12</td></tr><tr><td><b>P/E</b></td><td class="good">12.5: ठीक</td><td class="bad">33: महँगो</td></tr></tbody></table></div>
+</div>
+<div>
+<p>उही price, उही book value, उही P/B। तर Bank X ले शेयरधनीको हरेक Rs 100 बाट Rs 16 नाफा कमाउँछ, Bank Y ले Rs 6 मात्र। Book value को दोब्बर तिर्नु X का लागि ठीक हो, Y का लागि महँगो।</p>
+<div class="eq"><span>P/B</span><i>÷</i><span>ROE</span><i>=</i><span class="r">P/E</span></div>
+<div class="rule"><b>हामी के हेर्छौं</b>उच्च P/B उच्च ROE भए मात्र ठीक हुन्छ, र त्यो ROE स्वस्थ ROA बाट आउनुपर्छ, धेरै ऋणबाट मात्र होइन। कमजोर ROE सहितको कम P/B कारणले नै सस्तो हुन्छ।</div>
+</div>
+</div></div></section>
+
+<section class="band" id="div-ne"><div class="in">
+<p class="num">पाठ 7</p>
+<h2>Dividend: कम्पनीले तपाईंलाई के दिन्छ</h2>
+<p>कम्पनीले नाफा तीन तरिकाले बाँड्छ। तीमध्ये एउटा मात्र हातमा आउने पैसा हो।</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>प्रकार</th><th>तपाईंले के पाउनुहुन्छ</th><th>100 shares मा उदाहरण</th><th>के यो free हो?</th></tr></thead>
+<tbody>
+<tr><td><b>Cash dividend</b></td><td>पैसा, Rs 100 face value को % मा</td><td>10 % cash = प्रति share Rs 10 = Rs 1,000 (कर अघि)</td><td>हो, साँच्चिकै पैसा</td></tr>
+<tr><td><b>Bonus share</b></td><td>थप shares, तपाईंसँग भएको shares को % मा</td><td>5 % bonus = 5 थप shares, जम्मा 105</td><td>होइन: price पनि त्यही अनुसार घट्छ, करिब Rs 400 → Rs 381</td></tr>
+<tr><td><b>Right share</b></td><td>नयाँ shares <b>किन्ने</b> अधिकार, प्रायः Rs 100 मा</td><td>1:1 right = Rs 10,000 मा थप 100 shares किन्न पाउनुहुन्छ</td><td>होइन: तपाईंले पैसा तिर्नुपर्छ</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3>Dividend yield</h3>
+<div class="eq"><span>प्रति share cash</span><i>÷</i><span>Market price</span><i>×</i><span>100</span><i>=</i><span class="r">Yield %</span></div>
+<p>Example Bank: Rs 10 ÷ Rs 400 = वर्षमा <b>2.5 %</b> cash। Yield <b>तपाईंले</b> तिरेको price मा गनिन्छ, Rs 100 face value मा होइन। "10 % dividend" सुन्दा जति ठूलो लाग्छ, त्यति हुँदैन।</p>
+<h3>ध्यान दिनुहोस्</h3>
+<ul>
+<li><b>हरेक वर्ष bonus तर EPS घट्दै:</b> उही नाफा झन् धेरै shares मा बाँडिँदैछ।</li>
+<li><b>बारम्बार right share:</b> कम्पनीले शेयरधनीसँग बारम्बार पैसा माग्दैछ।</li>
+</ul>
+</div>
+<div>
+<h3>Book closure: कसले पाउने भनेर तय गर्ने मिति</h3>
+<ol class="steps">
+<li>कम्पनीले dividend र <b>book closure मिति</b> घोषणा गर्छ।</li>
+<li>त्यो मितिमा shareholder सूचीमा भएकाले dividend पाउँछन्।</li>
+<li>Shares तपाईंको नाममा आउन समय लाग्छ, त्यसैले book closure भन्दा <b>कम्तीमा 3 trading दिन अगाडि</b> किन्नुपर्छ।</li>
+<li>Book closure पछि price प्रायः दिइएको रकम जति घट्छ।</li>
+</ol>
+<div class="rule"><b>हामी के हेर्छौं</b>पछिल्ला 3 वर्षमध्ये कम्तीमा 2 वर्ष cash वा bonus dividend: नाफा बाँड्न पुग्ने गरी वास्तविक छ।</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="safe-ne"><div class="in">
+<p class="num">पाठ 8</p>
+<h2>सुरक्षा: नराम्रो वर्ष आयो भने कम्पनी टिक्छ?</h2>
+<p>कमजोर कम्पनीको सस्तो share सस्तो होइन। सुरक्षा जाँच हरेक प्रकारको व्यवसायका लागि फरक हुन्छ।</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>व्यवसाय</th><th>जाँच्नुपर्ने अंक</th><th>सुरक्षित</th><th>जोखिमपूर्ण</th></tr></thead>
+<tbody>
+<tr><td><b>Bank, finance, microfinance</b></td><td><b>खराब कर्जा (NPL)</b>: bank ले दिएको कर्जामध्ये ऋणीले तिर्न नसकेको भाग</td><td>5 % भन्दा कम</td><td>10 % वा बढी</td></tr>
+<tr><td></td><td><b>सुरक्षा कुसन (capital adequacy)</b>: कर्जाको जोखिमको तुलनामा bank को आफ्नै पैसा</td><td>केन्द्रीय बैंकको न्यूनतमभन्दा माथि: bank र finance का लागि 11 %, microfinance का लागि 8 %</td><td>न्यूनतमभन्दा कम</td></tr>
+<tr><td><b>Hydropower</b></td><td>बिजुली उत्पादन गरेर बेचिरहेको छ? <b>Debt to equity</b>: शेयरधनीको पैसाको तुलनामा ऋण</td><td>बिजुली बेचिरहेको, ऋण शेयरधनीको पैसाको 2 गुणाभन्दा कम</td><td>ऋण शेयरधनीको पैसाको 4 गुणा वा बढी</td></tr>
+<tr><td><b>अरू सबै</b></td><td><b>Debt to equity</b> र <b>profit margin</b> (हरेक Rs 100 बिक्रीमा हुने नाफा)</td><td>ऋण शेयरधनीको पैसाभन्दा कम, margin शून्यभन्दा माथि</td><td>ऋण शेयरधनीको पैसाको दोब्बरभन्दा बढी</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="ex"><b>Example Bank Ltd</b>
+<p>खराब कर्जा 2.8 %: 5 % भन्दा कम, सुरक्षित।<br>सुरक्षा कुसन 12.9 %: 11 % न्यूनतमभन्दा माथि, सुरक्षित।</p>
+</div>
+<div class="rule"><b>हामी के हेर्छौं</b>आफ्नो sector को जाँचमा सुरक्षित। जोखिमपूर्ण भए: <b>Avoid</b>, price जति सस्तो देखिए पनि।</div>
+</div>
+
+<h3 style="margin-top:32px">खराब कर्जालाई पहिले ढाक्ने reserve: loan loss provision</h3>
+<div class="two">
+<div>
+<p>Bank ले खराब कर्जा डुबेपछि मात्र पर्खँदैन। नाफा गन्नु <b>अघि नै</b> पैसा छुट्याउँछ, ताकि ऋणीले कहिल्यै नतिरे पनि त्यो नोक्सानी पहिल्यै तिरिएको होस्। त्यो पैसालाई <b>loan loss provision</b> (कर्जा नोक्सानी व्यवस्था) भनिन्छ।</p>
+<p>यसले खराब कर्जाको कति भाग ढाक्छ, त्यसलाई <b>provision coverage</b> भनिन्छ।</p>
+<div class="eq"><span>Loan loss provision</span><i>÷</i><span>खराब कर्जा (NPL)</span><i>×</i><span>100</span><i>=</i><span class="r">Coverage %</span></div>
+<div class="rule"><b>हामी के हेर्छौं</b>Coverage 100 % वा बढी: खराब कर्जाको हरेक रुपैयाँ पहिल्यै ढाकिएको छ। कम coverage भए भविष्यको कुनै quarter को नाफाबाट त्यो घाटा तिर्नुपर्न सक्छ।</div>
+</div>
+<div class="ex"><b>Example Bank Ltd</b>
+<div class="eq"><span>Rs 15,000 करोड कर्जा</span><i>×</i><span>2.8 %</span><i>=</i><span class="r">Rs 420 करोड खराब कर्जा</span></div>
+<div class="eq"><span>Rs 500 करोड provision</span><i>÷</i><span>Rs 420 करोड</span><i>=</i><span class="r">Coverage 119 %</span></div>
+<p>Bank ले आफ्नो खराब कर्जाभन्दा बढी पैसा पहिल्यै छुट्याइसकेको छ। ती सबै डुबे पनि यसको नाफामा नयाँ झट्का पर्दैन।</p>
+</div>
+</div></div></section>
+
+<section class="band" id="check-ne"><div class="in">
+<p class="num">पाठ 9</p>
+<h2>सबै जोड्दा: Own, Watch वा Avoid</h2>
+<div class="two">
+<div>
+<h3>Own (किन्न लायक): यी सबै पास हुनुपर्छ</h3>
+<ol class="steps">
+<li>EPS शून्यभन्दा माथि।</li>
+<li>पछिल्ला 4 quarter को EPS त्यसअघिका 4 भन्दा कम्तीमा बराबर।</li>
+<li>P/E sector median बराबर वा कम।</li>
+<li>P/B sector median बराबर वा कम।</li>
+<li>पछिल्ला 3 वर्षमध्ये 2 वर्ष cash वा bonus dividend।</li>
+<li>आफ्नो sector को सुरक्षा जाँचमा सुरक्षित।</li>
+</ol>
+</div>
+<div>
+<h3>Avoid (नकिन्ने): यीमध्ये कुनै एउटा</h3>
+<ul>
+<li>EPS शून्य वा negative।</li>
+<li>आफ्नो sector को सुरक्षा जाँचमा जोखिमपूर्ण।</li>
+<li>P/E sector median को दोब्बरभन्दा बढी।</li>
+</ul>
+<h3>Watch (हेर्दै बस्ने): बीचका सबै</h3>
+<p>नराम्रो होइन, तर कम्तीमा एउटा Own नियम फेल हुन्छ। फेल भएको नियमको नाम लेख्नुहोस् र हरेक quarter जाँच्दै जानुहोस्।</p>
+<div class="rule"><b>डाटा नभएमा</b>कुनै अंक उपलब्ध छैन भने, त्यो नियम <b>पास भएको मानिँदैन</b>। जाँच्न नसकेकै कारण कम्पनी राम्रो छ भनेर कहिल्यै नमान्नुहोस्।</div>
+</div>
+</div>
+
+<div class="rule" style="margin-top:22px"><b>किन्नुअघि थप तीन जाँच</b>के P/E लाई नाफा वृद्धिले धानेको छ (PEG करिब 1 वा कम)? के P/B लाई ROE ले, स्वस्थ ROA सहित, धानेको छ? Bank हो भने, provision coverage 100 % वा बढी छ? यी Own / Watch / Avoid निर्णयको भाग होइनन्, तर बलियो कम्पनी यसमा पनि पास हुनुपर्छ।</div></div></section>
+
+<section class="band" id="trade-ne"><div class="in">
+<p class="num">पाठ 10</p>
+<h2>Investing र trading ले फरक कुरा हेर्छन्</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Investing</th><th>Trading</th></tr></thead>
+<tbody>
+<tr><td><b>राख्ने समय</b></td><td>वर्षौं</td><td>केही दिनदेखि केही हप्ता</td></tr>
+<tr><td><b>नाफा कहाँबाट</b></td><td>व्यवसायको वृद्धि र dividend</td><td>Price को चाल</td></tr>
+<tr><td><b>मुख्य प्रश्न</b></td><td>के यो ठीक price मा बलियो कम्पनी हो?</td><td>के price चल्न लागेको छ, र म सजिलै निस्कन सक्छु?</td></tr>
+<tr><td><b>Fundamentals</b></td><td>पूरा checklist (पाठ 9)</td><td>Filter मात्र: Avoid सूचीलाई छोड्नुहोस्, ताकि नराम्रो report ले अचानक झट्का नदियोस्</td></tr>
+<tr><td><b>यो पनि जाँच्नुपर्छ</b></td><td>Dividend इतिहास, सुरक्षा, धेरै वर्षको वृद्धि</td><td>दिनहुँ कति कारोबार हुन्छ, सामान्य दिनमा कति चल्छ, खर्च, chart</td></tr>
+<tr><td><b>Timing</b></td><td>Price ठीक हुँदा भागभाग गरेर किन्ने</td><td>Chart को signal मा मात्र entry (market structure course हेर्नुहोस्)</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3>Trader ले checklist मा के थप्छन्</h3>
+<ul>
+<li><b>Liquidity:</b> चाहेको बेला बेच्न सकिने गरी दिनहुँ पर्याप्त shares को कारोबार। दिनमा केही लाख रुपैयाँ मात्र कारोबार हुने बलियो कम्पनीमा पनि तपाईं फस्न सक्नुहुन्छ।</li>
+<li><b>Daily range:</b> सामान्य दिनमा कति चल्छ। दिनमा 0.5 % मात्र चल्ने share ले छोटो trade को खर्च पनि उठाउँदैन।</li>
+<li><b>खर्च:</b> Broker commission, शुल्क र कर गरेर किन्दा र बेच्दा जम्मा करिब 1 % लाग्छ। Trade ले त्योभन्दा धेरै माथिको लक्ष्य राख्नुपर्छ।</li>
+<li><b>Calendar:</b> नतिजा आउने दिन र book closure ले price चलाउँछन्। Entry गर्नुअघि मितिहरू थाहा पाउनुहोस्।</li>
+</ul>
+</div>
+<div>
+<h3>इमानदार चेतावनी</h3>
+<ul>
+<li>बलियो कम्पनी पनि महिनौंसम्म घट्न सक्छ। गलत समयमा किनेको राम्रो कम्पनी नराम्रो trade हो।</li>
+<li>"सस्तो" P/E कुनै कारणले सस्तो हुन सक्छ: नाफा घट्न लागेको, वा अर्को quarter को report मा खराब कर्जा लुकेको।</li>
+<li>अंकहरू पछिल्लो report जति मात्र भरपर्दा हुन्छन्। हरेक quarter फेरि जाँच्नुहोस्।</li>
+</ul>
+<div class="rule"><b>नियम</b>Investor: checklist ले छान्छ, price ठीक भए पुग्छ। Trader: checklist ले खतरनाक कम्पनी मात्र हटाउँछ; chart ले छान्छ।</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-ne"><div class="in">
+<p class="num">आफैं जाँच्नुहोस्</p>
+<h2>दस प्रश्न</h2>
+<p>हरेक प्रश्न खोल्नुअघि आफैं हिसाब गर्नुहोस्।</p>
+<div id="qs-ne"></div>
+</div></section>
+
+<section class="band" id="words-ne"><div class="in">
+<h2>यो course मा प्रयोग भएका शब्दहरू</h2>
+<dl id="gl-ne"></dl>
+</div></section>
+
+<footer class="band"><div class="in">यहाँका Own / Watch / Avoid नियमहरू charting software को company card ले प्रयोग गर्ने नियम नै हुन्। यस पेजका सबै कम्पनी अंक सिक्नका लागि उदाहरण मात्र हुन्, कुनै वास्तविक share बारे सल्लाह होइन।<p style="margin-top:12px"><a href="/">Robin Devkota</a> को निःशुल्क course। <a href="/links">थप कुराका लागि follow गर्नुहोस्</a></p></div></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bars=(el,rows,max,unit)=>{$(el).innerHTML=rows.map(([t,v,k])=>`<div class="row"><span>${esc(t)}</span><div class="bar ${k||''}" style="width:${v/max*100}%"></div><span>${unit}${v}</span></div>`).join('')};
+bars('#gbars',[['3 years ago',14],['2 years ago',16],['Last year',17],['This year',20,'lo']],20,'Rs ');
+bars('#pebars',[['Example Bank',20,'lo'],['Bank median',22],['Too expensive',44,'hi']],44,'');
+bars('#gbars-ne',[['3 वर्षअघि',14],['2 वर्षअघि',16],['गत वर्ष',17],['यो वर्ष',20,'lo']],20,'Rs ');
+bars('#pebars-ne',[['Example Bank',20,'lo'],['Bank median',22],['धेरै महँगो',44,'hi']],44,'');
+
+const qs=[
+['A company made Rs 50 crore profit and has 2 crore shares. What is its EPS?','Rs 25. Rs 50 crore ÷ 2 crore shares.'],
+['That share trades at Rs 500. What is its P/E?','20. Rs 500 ÷ Rs 25.'],
+['A hydro has P/E 35 and a bank has P/E 18. Is the bank cheaper?','You cannot tell. Compare each with its own sector\'s median, never across sectors.'],
+['Net worth is Rs 600 crore and there are 3 crore shares. Price is Rs 300. What is the P/B?','1.5. Book value is Rs 600 crore ÷ 3 crore = Rs 200 a share, and Rs 300 ÷ Rs 200 = 1.5.'],
+['A 10 % bonus share: do you get richer?','Not by itself. You hold 10 % more shares, but the price falls to match. Only a cash dividend is money in your hand.'],
+['A company announces 20 % cash dividend and the share is Rs 800. What is the yield?','2.5 %. 20 % of the Rs 100 face value is Rs 20; Rs 20 ÷ Rs 800 = 2.5 %.'],
+['Book closure is on a Friday. When is the last day to buy?','3 trading days before: the Tuesday. Later than that, your shares settle after the list is taken.'],
+['A bank has bad loans of 11 %. Its P/E is very low. Own, Watch or Avoid?','Avoid. Bad loans of 10 % or more make it risky, however cheap it looks.'],
+['Every Own rule passes except the dividend: only 1 payout in 3 years. What is the verdict?','Watch, with "dividend" named as the rule that fails.'],
+['A company passes every rule, but only Rs 2 lakh of it trades a day. Good for a trader?','No. It may be fine to own for years, but a trader may not be able to get out at a fair price.']
+];
+$('#qs').innerHTML=qs.map(([q,a],i)=>`<details id="q${i}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+const qsNe=[
+['एउटा कम्पनीले Rs 50 करोड नाफा कमायो र यसका 2 करोड shares छन्। EPS कति?','Rs 25। Rs 50 करोड ÷ 2 करोड shares।'],
+['त्यो share Rs 500 मा छ। P/E कति?','20। Rs 500 ÷ Rs 25।'],
+['एउटा hydro को P/E 35 र एउटा bank को P/E 18 छ। Bank सस्तो हो?','भन्न सकिँदैन। हरेकलाई आफ्नै sector को median सँग तुलना गर्नुहोस्, फरक sector सँग कहिल्यै होइन।'],
+['Net worth Rs 600 करोड र shares 3 करोड छन्। Price Rs 300 छ। P/B कति?','1.5। Book value Rs 600 करोड ÷ 3 करोड = प्रति share Rs 200, र Rs 300 ÷ Rs 200 = 1.5।'],
+['10 % bonus share: के तपाईं धनी हुनुहुन्छ?','आफैंमा होइन। तपाईंसँग 10 % बढी shares हुन्छन्, तर price त्यही अनुसार घट्छ। Cash dividend मात्र हातमा आउने पैसा हो।'],
+['कम्पनीले 20 % cash dividend घोषणा गर्‍यो र share Rs 800 छ। Yield कति?','2.5 %। Rs 100 face value को 20 % भनेको Rs 20; Rs 20 ÷ Rs 800 = 2.5 %।'],
+['Book closure शुक्रबार छ। किन्ने अन्तिम दिन कहिले?','3 trading दिन अगाडि: मंगलबार। त्यसपछि किनेका shares सूची बनेपछि मात्र तपाईंको नाममा आउँछन्।'],
+['एउटा bank को खराब कर्जा 11 % छ। यसको P/E धेरै कम छ। Own, Watch वा Avoid?','Avoid। 10 % वा बढी खराब कर्जा भएकाले यो जोखिमपूर्ण छ, जति सस्तो देखिए पनि।'],
+['Dividend बाहेक सबै Own नियम पास हुन्छन्: 3 वर्षमा 1 पटक मात्र dividend। निर्णय के?','Watch, र फेल भएको नियम "dividend" भनेर लेख्ने।'],
+['एउटा कम्पनी सबै नियममा पास हुन्छ, तर दिनमा Rs 2 लाखको मात्र कारोबार हुन्छ। Trader का लागि राम्रो?','होइन। वर्षौं राख्न ठीक होला, तर trader ले ठीक price मा बेचेर निस्कन नसक्न सक्छ।']
+];
+$('#qs-ne').innerHTML=qsNe.map(([q,a],i)=>`<details id="q${i}-ne"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+const gl=[
+['Share','A small piece of ownership in a company.'],
+['Face value','The price a share was issued at, usually Rs 100. Dividends are counted on it.'],
+['Market price','What buyers pay for a share today.'],
+['Paid-up capital','Shares × face value: the owners\' starting money.'],
+['Reserves','Profits the company kept over the years instead of paying out.'],
+['Net worth','Paid-up capital plus reserves: what the owners really have in the business.'],
+['Net profit','What is left after every cost, interest and tax.'],
+['EPS','Earnings per share: net profit ÷ number of shares.'],
+['Annualised','A part-year figure stretched to a full year.'],
+['P/E','Price ÷ EPS: how many rupees you pay for each rupee of yearly profit.'],
+['Book value per share','Net worth ÷ number of shares.'],
+['P/B','Price ÷ book value per share.'],
+['ROE','Net profit ÷ net worth: profit made on every Rs 100 of owners\' money.'],
+['Sector median','The middle value when every company in a sector is lined up.'],
+['Cash dividend','Money paid to owners, as a % of face value.'],
+['Bonus share','Free extra shares; the price drops to match.'],
+['Right share','The right to buy new shares, usually at Rs 100.'],
+['Dividend yield','Cash dividend ÷ market price: what you really earn on your money.'],
+['Book closure','The date that decides who receives a dividend or right.'],
+['NPL (bad loans)','Loans a bank\'s borrowers are not paying back, as a % of all its lending.'],
+['Capital adequacy','A bank\'s own money compared with the risk in its loans; the central bank sets a minimum.'],
+['Debt to equity','Loans ÷ owners\' money. Higher means more risk.'],
+['Profit margin','Profit out of every Rs 100 of sales.'],
+['Liquidity','How easily you can buy or sell without moving the price.'],
+['PEG','P/E ÷ yearly profit growth %. Around 1 or below: the P/E is backed by growth.'],
+['ROA','Net profit ÷ total assets: profit on all the money in the business, own and borrowed.'],
+['Total assets','Everything the company holds, bought with its own money plus deposits and loans.'],
+['Leverage','Total assets ÷ net worth: rupees worked with for every Rs 1 of own money. ROE = ROA × leverage.'],
+['CD ratio','Loans ÷ deposits: how much of the depositors\' money a bank has lent out.'],
+['Loan loss provision','Money a bank sets aside before profit to cover loans that may never be paid back.'],
+['Provision coverage','Loan loss provision ÷ bad loans. 100 % or more: bad loans already covered.']
+];
+$('#gl').innerHTML=gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
+const glNe=[
+['Share','कम्पनीको स्वामित्वको सानो टुक्रा।'],
+['Face value','Share जारी हुँदाको मूल्य, प्रायः Rs 100। Dividend यसमै गनिन्छ।'],
+['Market price','आज किन्नेहरूले share का लागि तिर्ने मूल्य।'],
+['Paid-up capital','Shares × face value: शेयरधनीको सुरुको पैसा।'],
+['Reserves','बाँड्नुको सट्टा कम्पनीले वर्षौंदेखि राखेको नाफा।'],
+['Net worth','Paid-up capital र reserves को जोड: व्यवसायमा शेयरधनीको वास्तविक रकम।'],
+['Net profit','सबै खर्च, ब्याज र कर पछि बाँकी रकम।'],
+['EPS','Earnings per share: net profit ÷ shares को संख्या।'],
+['Annualised','वर्षको केही भागको अंकलाई पूरा वर्षको बनाइएको।'],
+['P/E','Price ÷ EPS: वर्षको हरेक Rs 1 नाफाका लागि तिर्ने रकम।'],
+['Book value per share','Net worth ÷ shares को संख्या।'],
+['P/B','Price ÷ book value per share।'],
+['ROE','Net profit ÷ net worth: शेयरधनीको हरेक Rs 100 मा भएको नाफा।'],
+['Sector median','Sector का सबै कम्पनी लाइनमा राख्दा बीचमा पर्ने अंक।'],
+['Cash dividend','शेयरधनीलाई दिइने पैसा, face value को % मा।'],
+['Bonus share','Free थप shares; price त्यही अनुसार घट्छ।'],
+['Right share','नयाँ shares किन्ने अधिकार, प्रायः Rs 100 मा।'],
+['Dividend yield','Cash dividend ÷ market price: आफ्नो पैसामा वास्तविक कमाइ।'],
+['Book closure','Dividend वा right कसले पाउने भनेर तय गर्ने मिति।'],
+['NPL (खराब कर्जा)','Bank का ऋणीले तिर्न नसकेको कर्जा, सबै कर्जाको % मा।'],
+['Capital adequacy','कर्जाको जोखिमको तुलनामा bank को आफ्नै पैसा; केन्द्रीय बैंकले न्यूनतम तोक्छ।'],
+['Debt to equity','ऋण ÷ शेयरधनीको पैसा। बढी भए बढी जोखिम।'],
+['Profit margin','हरेक Rs 100 बिक्रीमा हुने नाफा।'],
+['Liquidity','Price नहल्लाई कति सजिलै किन्न र बेच्न सकिन्छ।'],
+['PEG','P/E ÷ वर्षको नाफा वृद्धि %। करिब 1 वा कम: P/E लाई वृद्धिले धानेको।'],
+['ROA','Net profit ÷ total assets: व्यवसायमा भएको सबै पैसा, आफ्नो र अरूको, मा नाफा।'],
+['Total assets','कम्पनीसँग भएका सबै कुरा, आफ्नो पैसा र निक्षेप तथा ऋणबाट।'],
+['Leverage','Total assets ÷ net worth: आफ्नो हरेक Rs 1 का लागि काम गरिने रुपैयाँ। ROE = ROA × leverage।'],
+['CD ratio','कर्जा ÷ निक्षेप: निक्षेपकर्ताको पैसामध्ये bank ले कति कर्जा दियो।'],
+['Loan loss provision','तिर्न नसकिने कर्जा ढाक्न bank ले नाफा गन्नुअघि छुट्याउने पैसा (कर्जा नोक्सानी व्यवस्था)।'],
+['Provision coverage','Loan loss provision ÷ खराब कर्जा। 100 % वा बढी: खराब कर्जा पहिल्यै ढाकिएको।']
+];
+$('#gl-ne').innerHTML=glNe.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
+
+// language switch: remembered per viewer, and a #...-ne link opens Nepali
+const setLang=l=>{
+ $('#en').hidden=l!=='en';$('#ne').hidden=l!=='ne';
+ document.documentElement.lang=l;
+ $('#b-en').setAttribute('aria-pressed',l==='en');$('#b-ne').setAttribute('aria-pressed',l==='ne');
+ try{localStorage.setItem('fund-course-lang',l)}catch(e){}
+};
+let start='en';
+try{start=localStorage.getItem('fund-course-lang')||'en'}catch(e){}
+if(/-ne$/.test(location.hash))start='ne';
+setLang(start);
+$('#b-en').addEventListener('click',()=>setLang('en'));
+$('#b-ne').addEventListener('click',()=>setLang('ne'));
+addEventListener('hashchange',()=>{if(/-ne$/.test(location.hash))setLang('ne')});
+}
+</script>
+</body>
+</html>
