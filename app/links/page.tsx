@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { socials, type Social } from "@/data/socials";
+import { courses } from "@/data/courses";
 
 export const metadata: Metadata = {
   title: "Robin Devkota | Follow me",
-  description: "Find Robin Devkota on Instagram, Facebook, YouTube and TikTok.",
+  description: "A free trading course, and Robin Devkota on Instagram, Facebook, YouTube and TikTok.",
   openGraph: {
     title: "Robin Devkota | Follow me",
     description: "Instagram · Facebook · YouTube · TikTok",
@@ -171,6 +172,52 @@ export default function LinksPage() {
                   }}
                 >
                   {s.cta} ↗
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div style={{ fontSize: 12, color: OS.green, margin: "26px 0 10px" }}>
+            robin@robinos:~$ ls ./free-course
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {courses.map(c => (
+              <a
+                key={c.url}
+                href={c.url}
+                className="social-link"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 14,
+                  padding: "14px 16px",
+                  borderRadius: 10,
+                  border: `1px solid ${OS.windowBorder}`,
+                  borderLeft: `3px solid ${OS.green}`,
+                  background: "rgba(255,255,255,0.03)",
+                  color: OS.text,
+                  textDecoration: "none",
+                }}
+              >
+                <span aria-hidden style={{ fontSize: 22, width: 26, textAlign: "center" }}>📈</span>
+                <span style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
+                  <span style={{ fontSize: 15, fontWeight: 700, fontFamily: "var(--font-inter), sans-serif" }}>
+                    {c.title}
+                  </span>
+                  <span style={{ fontSize: 12, color: OS.textDim }}>{c.blurb}</span>
+                </span>
+                <span
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 600,
+                    padding: "6px 12px",
+                    borderRadius: 6,
+                    background: OS.green,
+                    color: "#05230f",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Free
                 </span>
               </a>
             ))}
